@@ -1,0 +1,28 @@
+# Canonical sensing / inspection methods, grouped by category.
+# Each entry: name -> {category, aliases}
+Arc Current and Voltage Monitoring: {category: electrical, aliases: [current and voltage, welding current, arc voltage, electrical signals, current sensor, voltage sensor]}
+Microphone: {category: acoustic, aliases: [airborne acoustic, acoustic sensor, audio, optical microphone, dynamic microphone]}
+Acoustic Emission Sensor: {category: acoustic, aliases: [contact acoustic emission, contact ae, ae sensor, acoustic emission]}
+Welding Camera: {category: optical, aliases: [ccd camera, cmos camera, hdr camera, cavitar, xiris, melt pool camera, weld pool camera]}
+High-Speed Camera: {category: optical, aliases: [high speed camera, high-speed imaging, high speed imaging]}
+Light Sensor: {category: optical, aliases: [photodiode, photoresistor, light intensity sensor]}
+Laser Line Scanner: {category: geometry, aliases: [laser scanner, laser profilometer, profile sensor, laser profile scanner, laser scanning]}
+3D Scanner: {category: geometry, aliases: [structured light scanner, artec]}
+Thermal Camera: {category: thermal, aliases: [infrared camera, ir camera, thermographic camera, thermal imager, thermography]}
+Pyrometer: {category: thermal, aliases: [infrared pyrometer, two-colour pyrometer]}
+Thermocouple: {category: thermal, aliases: [thermocouples]}
+Optical Emission Spectroscopy: {category: spectral, aliases: [oes, spectrometer, light emission spectroscopy, emission spectroscopy]}
+Radio Frequency Antenna: {category: electrical, aliases: [radio frequency, rf antenna, rf sensor]}
+Ultrasonic Testing: {category: ndt, aliases: [ultrasound, ut, phased array, paut, phased array ultrasound]}
+Eddy Current Testing: {category: ndt, aliases: [eddy current, ect, eddy-current]}
+X-ray CT: {category: ndt, aliases: [xct, computed tomography, x-ray computed tomography, ct scan]}
+X-ray Radiography: {category: ndt, aliases: [radiography, digital radiography, x-ray]}
+Dye Penetrant Testing: {category: ndt, aliases: [dye penetrant, penetrant testing, fluorescent penetrant]}
+Cross Sectioning: {category: destructive, aliases: [metallography, sectioning, cross section, cross-section, micrograph, optical microscopy]}
+Visual Inspection: {category: visual, aliases: [visual, photographs, visual observation]}
+SEM: {category: characterisation, aliases: [scanning electron microscope, scanning electron microscopy]}
+EDX: {category: characterisation, aliases: [eds, energy dispersive x-ray spectroscopy]}
+EBSD: {category: characterisation, aliases: [electron backscatter diffraction]}
+X-ray Diffraction: {category: characterisation, aliases: [xrd, x-ray diffraction (xrd)]}
+ICP-OES: {category: characterisation, aliases: [inductively coupled plasma optical emission spectroscopy, icp, icp-oes analysis]}
+Coordinate Measuring Machine: {category: geometry, aliases: [cmm, coordinate measuring machine (cmm)]}

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "defects-explorer",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "defecttool", "serve", "--port", "5050"],
+      "port": 5050
+    }
+  ]
+}

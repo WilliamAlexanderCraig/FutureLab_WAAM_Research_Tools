@@ -1,0 +1,9 @@
+# Canonical material families. Put the exact grade (e.g. ER70S-6, AlSi5) in material_detail.
+Aluminium Alloys: [aluminium, aluminum, aluminum alloys, aluminium alloy, al alloy, 4043, 4047, 5183, 5356, 2319, alsi5]
+Mild Steel: [carbon steel, low carbon steel, er70s-6, er90s-g, s355, structural steel]
+Stainless Steel: [316l, 308l, stainless, austenitic stainless steel]
+Titanium Alloys: [ti-6al-4v, ti64, titanium, titanium alloy]
+Nickel Superalloys: [inconel, inconel 718, inconel 625, alloy 718, in718, in625, nickel-base superalloy]
+Iron-Nickel Alloys: [invar, invar 36, fe-ni alloy]
+Copper Alloys: [nickel aluminium bronze, nickel aluminum bronze, nab, bronze]
+Magnesium Alloys: [az31, magnesium, magnesium alloy]

@@ -1,0 +1,5 @@
+# Canonical welding processes used for deposition.
+Gas Metal Arc Welding (GMAW): [gmaw, mig, mag, short-circuit gmaw, pulsed gmaw, gmaw-s]
+Cold Metal Transfer (CMT): [cmt, cold metal transfer, cmt-p, cmt+p, cmt pulse, pulsed cmt]
+Plasma Arc Welding (PAW): [paw, plasma arc, plasma, plasma transferred arc]
+Gas Tungsten Arc Welding (GTAW): [gtaw, tig]

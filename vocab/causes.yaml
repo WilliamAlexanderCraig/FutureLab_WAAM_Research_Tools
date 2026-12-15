@@ -1,0 +1,6 @@
+# Fixes for the Cause web's grouping. The page's merge and split buttons write this file; you can edit it too
+# (then press Rebuild groups on the page).
+#   together: each list is names that always share a group
+#   apart:    each list is names that never share a group, at any slider position
+together: []
+apart: []

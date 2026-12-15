@@ -1,0 +1,61 @@
+# Groups for the Defect × sensor matrix and the Examples filters. Each group unfolds to show its members.
+# Edit freely: move a name to another group, rename or reorder groups (the order here is the order shown).
+# Names are canonical names (as in defect_types.yaml / sensors.yaml) or provisional ones the extractor added.
+# Anything not listed goes to "Other", and the matrix page lists those so you can file them here.
+
+defect:
+  Internal voids: [Porosity, Lack of Fusion, Shrinkage Cavity, Porosity w/Excessive Penetration, Voids]
+  Cracks and separation: [Cracking, Crater Cracks, Microcracks, Delamination, Disbonding, Spallation,
+                          Decohesionated Surface Layer]
+  Inclusions and contamination: [Inclusions, Oxidation, Alloying Element Loss, Decarburization]
+  Bead geometry: [Bead Width Inconsistency, Layer Height Inconsistency, Bead Deviation, Bead Discontinuity, Humping,
+                  Side Collapse, Undercut, Undercutting, Underfill, Overlap, Excess Weld Metal, Excessive Convexity,
+                  Balling, Dripping, Lumps, Depression Region, Salient Region, Misalignment, Linear Misalignment,
+                  Incorrect Weld Toe Angle, Weld-Line Defects, Staircase Effect, Geometric Error]
+  Surface: [Surface Roughness, Spatter, Pitted Surface, Scratch, Dent, Patch]
+  Penetration and heat input: [Burn-through, Excess Penetration, Excessive Penetration, Overburning,
+                               Plate Incision Defect]
+  Arc and wire instability: [Arc Instability, Arc Stability Inconsistency, Arc Suppression, Stubbing, Unmelted Wire,
+                             Low Welding Current Defect, Shielding Gas Flow Perturbation Defect, Collision]
+  Distortion and residual stress: [Distortion, Residual Stress, Deflection]
+  Microstructure and properties: [Columnar Grains, Grain Coarsening, Laves phase, Microsegregation,
+                                  Secondary Austenite, Wavy Grain Boundaries, Anisotropy, Hardness Inconsistency,
+                                  Intergranular Corrosion, Pitting Corrosion]
+  Other: [Anomaly, Failure Mode, Forming Failure, Overfitting, Weld Geometry Reflections, Fiber Disruption]
+
+sensor:
+  Electrical: [Arc Current and Voltage Monitoring, Arc Current and Voltage Welding Monitoring,
+               Radio Frequency Antenna]
+  Acoustic: [Microphone, Acoustic Emission Sensor, Accelerometer]
+  Vision: [Welding Camera, High-Speed Camera, Light Sensor, Optical Camera, Magneto-Optical Imaging,
+           Microscopic Polarization Inspection System (MPIS)]
+  Thermal: [Thermal Camera, Pyrometer, Thermocouple]
+  Spectral: [Optical Emission Spectroscopy, Instrumental Gas Analysis]
+  Geometry and dimensions: [Laser Line Scanner, 3D Scanner, 3D Laser Scanner, 3D Profilometer, Optical Profilometer,
+                            Coordinate Measuring Machine, Laser Interferometer, Laser system, Micrometer,
+                            Outside Micrometer, Dial Gauge, Manual Dimensional Measurement, Digital Image Correlation,
+                            Digital Image Correlation (DIC), Digital image correlation (DIC)]
+  Visual inspection: [Visual Inspection, Abstract/Visual Inspection]
+  NDT: [Ultrasonic Testing, Ultrasound Testing, Phased Array Ultrasonic Testing,
+        Phased-Array Ultrasonic Testing (PAUT), Laser-ultrasonic backscattered signal (BSA) method, X-ray CT,
+        X-ray Radiography, Dye Penetrant Testing, Eddy Current Testing]
+  Destructive and mechanical: [Cross Sectioning, Fractography, Tensile Testing, Charpy V Testing,
+                               Microhardness Tester, Hole-Drilling Strain Gauge, Contour Method,
+                               Archimedes density measurement]
+  Microscopy and characterisation: [SEM, EDX, EBSD, X-ray Diffraction, ICP-OES, AFM,
+                                    Transmission Electron Microscopy (TEM), Microscope, Microscopy, Optical Microscope,
+                                    Keyence digital microscope]
+  Other: [FEM simulation]
+
+# Sensors not listed above are grouped by their category in sensors.yaml, using these names.
+sensor_categories:
+  electrical: Electrical
+  acoustic: Acoustic
+  optical: Vision
+  thermal: Thermal
+  spectral: Spectral
+  geometry: Geometry and dimensions
+  visual: Visual inspection
+  ndt: NDT
+  destructive: Destructive and mechanical
+  characterisation: Microscopy and characterisation

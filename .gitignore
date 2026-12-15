@@ -1,0 +1,33 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+.netrc
+.pypirc
+secrets/
+credentials.json
+
+# --- data: 35 GB of PDFs, DBs and derived files (keep only layout docs) ---
+data/*
+!data/AGENTS.md
+!data/CLAUDE.md
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Python / caches / local environments ---
+.venv/
+.venv-embed/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- OS / editor / logs ---
+.DS_Store
+*.log

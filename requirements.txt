@@ -1,0 +1,4 @@
+pypdf>=4
+PyYAML>=6
+anthropic>=2,<3
+Flask>=2
