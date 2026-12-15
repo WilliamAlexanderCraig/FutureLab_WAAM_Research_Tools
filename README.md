@@ -7,6 +7,8 @@ has been tried yet.
 
 This project is standalone. It keeps its own copies of the PDFs and never reads from or writes to any other folder.
 
+Deploying it for a team? See [`DEPLOY.md`](DEPLOY.md) for the Docker + Cloudflare Tunnel setup.
+
 Editing the code? Start with `AGENTS.md` (also read through `CLAUDE.md`), and each folder's own `AGENTS.md`.
 
 ## How it works

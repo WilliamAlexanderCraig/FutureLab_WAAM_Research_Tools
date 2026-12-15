@@ -25,6 +25,12 @@ from . import DATA, DB_PATH, PDF_DIR
 app = Flask(__name__)
 
 
+@app.get("/healthz")
+def healthz():
+    """Liveness endpoint for Docker/Cloudflare health checks."""
+    return "ok", 200
+
+
 def _xlabel(extractor, extracted=1):
     from .db import label_of
     return label_of(extractor, extracted)

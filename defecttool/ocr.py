@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -16,6 +17,8 @@ from . import DATA, ROOT
 
 SWIFT_SRC = ROOT / "tools" / "render_pages.swift"
 RENDERER = DATA / "cache" / "render_pages"
+PDFTOPPM = shutil.which("pdftoppm") or next((p for p in ("/usr/bin/pdftoppm", "/usr/local/bin/pdftoppm")
+                                             if Path(p).exists()), None)
 DPI = 300
 THIN_PAGE = 100          # a page with fewer characters than this is treated as scanned
 THIN_PAPER = 1500        # a whole paper with fewer characters than this has no usable text
@@ -27,7 +30,12 @@ def tesseract() -> str | None:
 
 
 def renderer(log=print) -> Path | None:
-    """The page renderer, compiling it first if needed (about a minute, once)."""
+    """The page renderer. macOS uses the PDFKit helper; Linux uses poppler's pdftoppm."""
+    if sys.platform != "darwin":
+        if PDFTOPPM:
+            return Path(PDFTOPPM)
+        log("OCR needs poppler-utils (pdftoppm) on Linux")
+        return None
     if RENDERER.exists() and RENDERER.stat().st_mtime >= SWIFT_SRC.stat().st_mtime:
         return RENDERER
     swiftc = shutil.which("swiftc") or "/usr/bin/swiftc"
@@ -50,25 +58,48 @@ def available(log=print) -> bool:
     return renderer(log) is not None
 
 
+def _ocr_image(img: Path, log=print) -> str:
+    """Read one rendered page with Tesseract."""
+    tess = tesseract()
+    if not tess:
+        return ""
+    t = subprocess.run([tess, str(img), "-", "-l", "eng", "--psm", "1"],
+                       capture_output=True, text=True, timeout=180)
+    if t.returncode != 0:
+        log(f"{img.name}: Tesseract failed ({t.stderr.strip()[:200]})")
+        return ""
+    return t.stdout
+
+
 def ocr_pages(pdf: Path, pages: list[int], log=print) -> dict[int, str]:
     """{page number: text} for the given 1-based pages."""
     if not pages or not available(log):
         return {}
     out = {}
     with tempfile.TemporaryDirectory() as tmp:
-        r = subprocess.run([str(RENDERER), str(pdf), tmp, str(DPI), *map(str, pages)],
-                           capture_output=True, text=True, timeout=60 + 10 * len(pages))
-        if r.returncode != 0:
-            log(f"{pdf.name}: couldn't draw the pages ({r.stderr.strip()[:200]})")
-            return {}
-        for n in pages:
-            img = Path(tmp) / f"page-{n:03d}.png"
-            if not img.exists():
-                continue
-            # --psm 1: find the page layout itself (columns, headings) before reading
-            t = subprocess.run([tesseract(), str(img), "-", "-l", "eng", "--psm", "1"],
-                               capture_output=True, text=True, timeout=180)
-            out[n] = t.stdout
+        if sys.platform == "darwin":
+            r = subprocess.run([str(RENDERER), str(pdf), tmp, str(DPI), *map(str, pages)],
+                               capture_output=True, text=True, timeout=60 + 10 * len(pages))
+            if r.returncode != 0:
+                log(f"{pdf.name}: couldn't draw the pages ({r.stderr.strip()[:200]})")
+                return {}
+            for n in pages:
+                img = Path(tmp) / f"page-{n:03d}.png"
+                if img.exists():
+                    out[n] = _ocr_image(img, log)
+        else:
+            # Linux: poppler renders one page at a time; no Swift/PDFKit dependency.
+            for n in pages:
+                prefix = Path(tmp) / f"page-{n:03d}"
+                r = subprocess.run([str(PDFTOPPM), "-f", str(n), "-l", str(n), "-r", str(DPI),
+                                    "-png", "-singlefile", str(pdf), str(prefix)],
+                                   capture_output=True, text=True, timeout=60 + 10 * len(pages))
+                if r.returncode != 0:
+                    log(f"{pdf.name}: couldn't draw page {n} ({r.stderr.strip()[:200]})")
+                    continue
+                img = prefix.with_suffix(".png")
+                if img.exists():
+                    out[n] = _ocr_image(img, log)
     return out
 
 
